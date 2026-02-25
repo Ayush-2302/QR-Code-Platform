@@ -27,6 +27,18 @@ const BUSINESS_LINK_TYPES = [
   "DoorDash",
   "Other",
 ];
+const INDUSTRY_OPTIONS = [
+  "Technology",
+  "Retail",
+  "Food & Beverage",
+  "Health",
+  "Finance",
+  "Education",
+  "Travel",
+  "Entertainment",
+  "Professional Services",
+  "Other",
+];
 
 const BusinessForm = ({
   formik,
@@ -77,7 +89,7 @@ const BusinessForm = ({
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="text-[11px] font-bold text-text-muted uppercase mb-1.5 block">
                 Tagline
@@ -92,11 +104,17 @@ const BusinessForm = ({
               <label className="text-[11px] font-bold text-text-muted uppercase mb-1.5 block">
                 Industry
               </label>
-              <input
-                className="w-full bg-muted/50 p-3 rounded-xl border border-border-strong outline-none focus:ring-2 focus:ring-primary focus:border-primary transition text-text"
-                placeholder="Technology"
-                {...formik.getFieldProps("industry")}
-              />
+                <select
+                  className="w-full bg-muted/50 p-3 rounded-xl border border-border-strong outline-none focus:ring-2 focus:ring-primary focus:border-primary transition text-text appearance-none cursor-pointer"
+                  {...formik.getFieldProps("industry")}
+                >
+                  <option value="">Select industry</option>
+                  {INDUSTRY_OPTIONS.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
             </div>
           </div>
         </div>

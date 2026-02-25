@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import MobileLayout from "../MobileLayout";
+import MobileLayout from "@/components/qr-hub/MobileLayout";
 import QRCode from "react-qr-code";
 import { Icon } from "@iconify/react";
 import PreviewTabs from "./PreviewTabs";
 import { buildPalette } from "./previewTheme";
+import QrDesignCTA from "./QrDesignCTA";
 
 export default function WhatsAppPreview({ data, qrValue }) {
   const [activeTab, setActiveTab] = useState("preview");
@@ -142,6 +143,8 @@ export default function WhatsAppPreview({ data, qrValue }) {
                   </div>
                 )}
               </div>
+
+              <QrDesignCTA primaryColor={palette.primary} />
 
               <p className="text-[10px] font-black uppercase tracking-[0.2em] text-text-subtle mb-2">
                 WhatsApp Verified • 2026

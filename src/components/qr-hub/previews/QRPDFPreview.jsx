@@ -2,10 +2,11 @@
 
 import React, { useState } from "react";
 import QRCode from "react-qr-code";
-import MobileLayout from "../MobileLayout";
+import MobileLayout from "@/components/qr-hub/MobileLayout";
 import { Icon } from "@iconify/react";
 import PreviewTabs from "./PreviewTabs";
 import { buildPalette } from "./previewTheme";
+import QrDesignCTA from "./QrDesignCTA";
 
 /**
  * QRPDFPreview: Symmetrical Document Sharing Component
@@ -137,6 +138,8 @@ export default function QRPDFPreview({ data, qrValue }) {
               <div className="p-4 bg-white rounded-2xl border border-border-line shadow-inner mb-8">
                 <QRCode value={qrValue || "https://pdf.connect"} size={180} level="H" />
               </div>
+
+              <QrDesignCTA primaryColor={palette.primary} />
               
               <p className="text-[10px] font-black uppercase tracking-[0.2em] text-text-subtle">
                 Secure Doc-Transfer 2026

@@ -1,5 +1,5 @@
 import { connectDB } from "@/lib/mongodb";
-import QR from "@/models/QR"; // Unified Model
+import QR from "@/models/QR"; 
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 

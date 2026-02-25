@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import MobileLayout from "../MobileLayout";
+import MobileLayout from "@/components/qr-hub/MobileLayout";
 import QRCode from "react-qr-code";
 import { Icon } from "@iconify/react";
 import PreviewTabs from "./PreviewTabs";
@@ -22,6 +22,7 @@ export default function AppPreview({
 }) {
   const [activeTab, setActiveTab] = useState("preview");
   const palette = buildPalette({ primaryColor, secondaryColor });
+  const resolvedQrValue = qrValue || storeLinks?.[0]?.url || "";
 
   const getStoreDetails = (type) => {
     const stores = {
@@ -55,7 +56,7 @@ export default function AppPreview({
       <PreviewTabs activeTab={activeTab} onChange={setActiveTab} />
 
       <MobileLayout>
-        <div className="flex flex-col h-full bg-page overflow-hidden">
+        <div className="flex flex-col h-full bg-page">
           {activeTab === "preview" ? (
             <div className="flex flex-col h-full relative">
               {/* Refined Background System */}
@@ -204,7 +205,7 @@ export default function AppPreview({
           ) : (
             /* QR Code Doctrine: Perfect Center Alignment */
             <div className="flex flex-col items-center justify-center h-full p-8 text-center">
-              {isReady ? (
+              {isReady || resolvedQrValue ? (
                 <div className="w-full bg-surface border border-border-strong p-8 rounded-3xl shadow-xl flex flex-col items-center">
                   <div
                     className="w-16 h-16 rounded-full flex items-center justify-center mb-4"
@@ -224,7 +225,7 @@ export default function AppPreview({
                   </p>
 
                   <div className="p-4 bg-white rounded-2xl border border-border shadow-inner mb-8">
-                    <QRCode value={qrValue || ""} size={200} />
+                    <QRCode value={resolvedQrValue} size={200} />
                   </div>
 
                   <QrDesignCTA primaryColor={palette.primary} />

@@ -2,7 +2,7 @@
 
 import { Icon } from "@iconify/react";
 import QRCode from "react-qr-code";
-import MobileLayout from "../MobileLayout";
+import MobileLayout from "@/components/qr-hub/MobileLayout";
 import { useState } from "react";
 import PreviewTabs from "./PreviewTabs";
 import { buildPalette } from "./previewTheme";

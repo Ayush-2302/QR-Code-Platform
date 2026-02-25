@@ -83,7 +83,45 @@ export default function BusinessQR() {
 
   const updateLink = (index, field, value) => {
     const newLinks = [...formik.values.links];
+    const prevType = newLinks[index]?.type;
+    const prevLabel = newLinks[index]?.label;
     newLinks[index][field] = value;
+
+    // Auto-populate label when the type changes, unless user provided a custom label
+    if (field === "type") {
+      const DEFAULT_LABELS = {
+        Phone: "Call",
+        WhatsApp: "WhatsApp",
+        Email: "Email",
+        Website: "Visit Website",
+        "Google Maps": "View Map",
+        "Google Review": "Leave Review",
+        Instagram: "Instagram",
+        Facebook: "Facebook",
+        LinkedIn: "LinkedIn",
+        TikTok: "TikTok",
+        YouTube: "YouTube",
+        Twitter: "Twitter",
+        GitHub: "GitHub",
+        Pinterest: "Pinterest",
+        Yelp: "Yelp",
+        Trustpilot: "Trustpilot",
+        OpenTable: "OpenTable",
+        "Uber Eats": "Uber Eats",
+        DoorDash: "DoorDash",
+        Other: "",
+      };
+
+      const newType = value;
+      const defaultForNew = DEFAULT_LABELS[newType] ?? newType;
+      const defaultForPrev = DEFAULT_LABELS[prevType] ?? prevType;
+
+      // If label is empty or still the previous default, override it with the new default
+      if (!prevLabel || prevLabel === defaultForPrev || prevLabel === prevType) {
+        newLinks[index].label = defaultForNew;
+      }
+    }
+
     formik.setFieldValue("links", newLinks);
   };
 

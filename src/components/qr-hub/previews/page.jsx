@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Icon } from "@iconify/react";
-import QRPDFPreview from "../../../components/qr-hub/previews/QRPDFPreview";
+import QRPDFPreview from "@/components/qr-hub/previews/QRPDFPreview";
 
 export default function QRPDFPage() {
   const [content, setContent] = useState({

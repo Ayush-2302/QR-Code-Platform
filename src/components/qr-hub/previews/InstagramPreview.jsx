@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import MobileLayout from "../MobileLayout";
+import MobileLayout from "@/components/qr-hub/MobileLayout";
 import QRCode from "react-qr-code";
 import { Icon } from "@iconify/react";
 import PreviewTabs from "./PreviewTabs";
@@ -10,6 +10,11 @@ export default function InstagramPreview({ data, qrValue }) {
   const [activeTab, setActiveTab] = useState("preview");
   const { content } = data || {};
   const { username, description } = content || {};
+
+  // Ensure a QR value is available when this component is rendered
+  // directly (e.g. /view/[id]) where parent may only pass `data`.
+  const resolvedQrValue =
+    qrValue || data?.qrUrl || content?.qrValue || data?.data?.qrValue || null;
 
   const instagramUrl = username
     ? `https://instagram.com/${username.replace("@", "")}`
@@ -79,7 +84,7 @@ export default function InstagramPreview({ data, qrValue }) {
         ) : (
           /* 4. QR Tab: Structural Symmetry */
           <div className="flex flex-col items-center justify-center h-full p-8 text-center">
-            {qrValue ? (
+            {resolvedQrValue ? (
               <div className="w-full bg-surface border border-border-strong rounded-4xl p-8 shadow-xl flex flex-col items-center">
                 <div
                   className="w-16 h-16 rounded-full flex items-center justify-center mb-6"
@@ -99,7 +104,7 @@ export default function InstagramPreview({ data, qrValue }) {
                 </p>
 
                 <div className="p-4 bg-white rounded-2xl border border-border-line shadow-inner">
-                  <QRCode value={qrValue} size={200} />
+                  <QRCode value={resolvedQrValue} size={200} />
                 </div>
 
                 <p className="mt-8 text-[10px] font-black uppercase tracking-[0.2em] text-text-subtle">

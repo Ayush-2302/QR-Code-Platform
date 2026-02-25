@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import MobileLayout from "../MobileLayout";
+import MobileLayout from "@/components/qr-hub/MobileLayout";
 import QRCode from "react-qr-code";
 import { Icon } from "@iconify/react";
-import Button from "../../ui/Button";
+import Button from "@/components/ui/Button";
 import PreviewTabs from "./PreviewTabs";
 import { buildPalette } from "./previewTheme";
 

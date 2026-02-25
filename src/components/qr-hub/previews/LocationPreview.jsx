@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import MobileLayout from "../MobileLayout";
+import MobileLayout from "@/components/qr-hub/MobileLayout";
 import QRCode from "react-qr-code";
 import { Icon } from "@iconify/react";
 import PreviewTabs from "./PreviewTabs";
+import QrDesignCTA from "./QrDesignCTA";
 import { buildPalette } from "./previewTheme";
 
 export default function LocationPreview({ data, qrValue }) {
@@ -23,14 +24,26 @@ export default function LocationPreview({ data, qrValue }) {
   };
 
   const address = content?.address || DELHI_DEFAULTS.address;
-  const latitude = content?.latitude || DELHI_DEFAULTS.lat;
-  const longitude = content?.longitude || DELHI_DEFAULTS.lng;
-  const locationName = content?.locationName || DELHI_DEFAULTS.name;
+  const rawLat = content?.latitude;
+  const rawLng = content?.longitude;
+  const hasCoords =
+    rawLat !== undefined &&
+    rawLng !== undefined &&
+    String(rawLat).trim() !== "" &&
+    String(rawLng).trim() !== "";
+  const latitude = hasCoords ? rawLat : DELHI_DEFAULTS.lat;
+  const longitude = hasCoords ? rawLng : DELHI_DEFAULTS.lng;
+  const locationName =
+    content?.locationName?.trim() || content?.address || DELHI_DEFAULTS.name;
   const { phone, email } = content || {};
 
-  // URL Generation System
-  const mapUrl = `http://maps.google.com/?q=${latitude},${longitude}`;
-  const directionsUrl = `http://maps.google.com/maps?daddr=${latitude},${longitude}`;
+  // URL Generation System — prefer coordinates when provided, otherwise fall back to using the address
+  const mapUrl = hasCoords
+    ? `http://maps.google.com/?q=${latitude},${longitude}`
+    : `http://maps.google.com/?q=${encodeURIComponent(address)}`;
+  const directionsUrl = hasCoords
+    ? `http://maps.google.com/maps?daddr=${latitude},${longitude}`
+    : `http://maps.google.com/maps?daddr=${encodeURIComponent(address)}`;
   const embedSrc = `http://maps.google.com/maps?q=${encodeURIComponent(address)}&hl=en;z=14&output=embed&maptype=${mapView}`;
 
   return (
@@ -220,9 +233,11 @@ export default function LocationPreview({ data, qrValue }) {
               </div>
 
               {/* QR Matrix Area */}
-              <div className="p-4 bg-white rounded-2xl border border-border-line shadow-inner mb-8">
+                <div className="p-4 bg-white rounded-2xl border border-border-line shadow-inner mb-8">
                 <QRCode value={qrValue || directionsUrl} size={180} level="H" />
               </div>
+
+              <QrDesignCTA primaryColor={palette.primary} />
 
               {/* Meta Brand Anchor */}
               <div className="flex flex-col items-center gap-1">

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import MobileLayout from "../MobileLayout";
+import MobileLayout from "@/components/qr-hub/MobileLayout";
 import QRCode from "react-qr-code";
 import { Icon } from "@iconify/react";
 import PreviewTabs from "./PreviewTabs";
