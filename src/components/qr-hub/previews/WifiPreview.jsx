@@ -26,7 +26,7 @@ export default function WifiPreview({ data, qrValue }) {
             {/* 2. Identity Header: Symmetrical Anchor */}
             <div className="flex flex-col items-center text-center mb-8 pt-8">
               <div
-                className="w-24 h-24 rounded-[32px] flex items-center justify-center text-white shadow-2xl relative overflow-hidden mb-6"
+                className="w-24 h-24 rounded-4xl flex items-center justify-center text-white shadow-2xl relative overflow-hidden mb-6"
                 style={{
                   background: `linear-gradient(135deg, ${palette.primary}, ${palette.secondary || palette.primary})`,
                 }}
@@ -107,7 +107,7 @@ export default function WifiPreview({ data, qrValue }) {
         ) : (
           /* 4. QR Code Tab: Symmetrical Alignment Fix */
           <div className="flex flex-col items-center justify-center h-full p-6 text-center">
-            <div className="w-full bg-surface border border-border-strong rounded-[32px] p-8 shadow-xl flex flex-col items-center">
+            <div className="w-full bg-surface border border-border-strong rounded-4xl p-8 shadow-xl flex flex-col items-center">
               <div className="w-16 h-16 rounded-full flex items-center justify-center mb-6 bg-page border border-border-line shadow-sm overflow-hidden">
                 {logo ? (
                   <img

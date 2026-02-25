@@ -94,7 +94,7 @@ export default function BusinessPreview({ data, qrValue }) {
               </div>
 
               {/* Description: Controlled Readability */}
-              <p className="text-sm text-text-muted text-center leading-relaxed mb-8 px-2 wrap-break-word whitespace-normal">
+              <p className="text-sm text-text-muted text-center leading-relaxed mb-8 px-2 wrap-break-word ">
                 {description ||
                   "Provide a brief description of your services and mission."}
               </p>
@@ -187,7 +187,7 @@ export default function BusinessPreview({ data, qrValue }) {
         ) : (
           /* QR Tab: Symmetrical Alignment */
           <div className="flex flex-col items-center justify-center h-full p-8">
-            <div className="w-full bg-surface border border-border-strong rounded-[32px] p-8 shadow-xl flex flex-col items-center">
+            <div className="w-full bg-surface border border-border-strong rounded-4xl p-8 shadow-xl flex flex-col items-center">
               <div className="w-16 h-16 rounded-full flex items-center justify-center mb-6 bg-page border border-border-line">
                 <Icon
                   icon="ph:qr-code-bold"

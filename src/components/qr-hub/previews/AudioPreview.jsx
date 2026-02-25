@@ -101,7 +101,7 @@ export default function AudioPreview({
               {/* Cover Art: Global Symmetry Audit */}
               <div className="flex justify-center mt-4 mb-8">
                 <div className="relative group">
-                  <div className="w-64 h-64 rounded-[32px] overflow-hidden shadow-2xl border border-border-strong bg-surface">
+                  <div className="w-64 h-64 rounded-4xl overflow-hidden shadow-2xl border border-border-strong bg-surface">
                     {coverImage ? (
                       <img
                         src={coverImage}
@@ -218,7 +218,7 @@ export default function AudioPreview({
         ) : (
           /* QR Tab: Component Symmetry */
           <div className="flex flex-col items-center justify-center h-full p-8">
-            <div className="w-full bg-surface border border-border-strong rounded-[32px] p-8 shadow-xl flex flex-col items-center">
+            <div className="w-full bg-surface border border-border-strong rounded-4xl p-8 shadow-xl flex flex-col items-center">
               <div
                 className="w-16 h-16 rounded-full flex items-center justify-center mb-6"
                 style={{ backgroundColor: `${palette.primary}10` }}

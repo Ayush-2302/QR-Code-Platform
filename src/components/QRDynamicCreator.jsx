@@ -706,7 +706,7 @@ const QRDynamicCreator = () => {
                       Verification Passed
                     </span>
                   </div>
-                  <p className="text-[10px] text-text-muted leading-relaxed whitespace-normal">
+                  <p className="text-[10px] text-text-muted leading-relaxed ">
                     This QR code has been pre-validated for readability across
                     all major mobile operating systems.
                   </p>

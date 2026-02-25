@@ -38,10 +38,10 @@ export default function InstagramPreview({ data, qrValue }) {
 
             {/* 3. Content Body: Rigid Gutter System */}
             <div className="relative z-10 flex-1 px-6 -mt-12">
-              <div className="bg-surface rounded-[32px] p-8 shadow-2xl border border-border-strong flex flex-col items-center text-center">
+              <div className="bg-surface rounded-4xl p-8 shadow-2xl border border-border-strong flex flex-col items-center text-center">
                 {/* Avatar: Precision Ring Geometry */}
                 <div
-                  className="w-24 h-24 rounded-full p-[3px] mb-6 shadow-xl"
+                  className="w-24 h-24 rounded-full p-0.75 mb-6 shadow-xl"
                   style={{ background: igGradient }}
                 >
                   <div className="w-full h-full rounded-full flex items-center justify-center bg-surface border-2 border-surface overflow-hidden">
@@ -57,7 +57,7 @@ export default function InstagramPreview({ data, qrValue }) {
                   <h2 className="text-2xl font-black text-text leading-none">
                     @{username || "username"}
                   </h2>
-                  <p className="text-sm text-text-muted leading-relaxed max-w-[220px]">
+                  <p className="text-sm text-text-muted ">
                     {description ||
                       "Join our community for daily updates and creative inspiration."}
                   </p>
@@ -80,7 +80,7 @@ export default function InstagramPreview({ data, qrValue }) {
           /* 4. QR Tab: Structural Symmetry */
           <div className="flex flex-col items-center justify-center h-full p-8 text-center">
             {qrValue ? (
-              <div className="w-full bg-surface border border-border-strong rounded-[32px] p-8 shadow-xl flex flex-col items-center">
+              <div className="w-full bg-surface border border-border-strong rounded-4xl p-8 shadow-xl flex flex-col items-center">
                 <div
                   className="w-16 h-16 rounded-full flex items-center justify-center mb-6"
                   style={{ background: igGradient }}
@@ -94,7 +94,7 @@ export default function InstagramPreview({ data, qrValue }) {
                 <h3 className="text-xl font-bold text-text mb-2">
                   Scan to Follow
                 </h3>
-                <p className="text-sm text-text-muted mb-8 px-4">
+                <p className="text-sm text-text-muted mb-8 px-4 ">
                   Open your camera to instantly view this Instagram profile.
                 </p>
 

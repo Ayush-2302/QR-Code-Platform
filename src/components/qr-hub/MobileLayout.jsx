@@ -13,7 +13,7 @@ export default function MobileLayout({ children }) {
       `}
     >
       <div className="absolute top-2 left-1/2 -translate-x-1/2 w-32 h-6 bg-black rounded-full z-20" />
-      <div className="relative h-full w-full bg-page rounded-[32px] overflow-hidden border border-border-line shadow-inner">
+      <div className="relative h-full w-full bg-page rounded-4xl overflow-hidden border border-border-line shadow-inner">
         <div className="h-full overflow-y-auto overflow-x-hidden scrollbar-hide flex flex-col">
           {children}
         </div>

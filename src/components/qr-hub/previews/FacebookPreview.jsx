@@ -100,7 +100,7 @@ export default function FacebookPreview({ data, qrValue }) {
           /* 3. QR Code Tab: Component Geometry */
           <div className="flex flex-col items-center justify-center h-full p-8 text-center">
             {qrValue ? (
-              <div className="w-full bg-surface border border-border-strong rounded-[32px] p-8 shadow-xl flex flex-col items-center">
+              <div className="w-full bg-surface border border-border-strong rounded-4xl p-8 shadow-xl flex flex-col items-center">
                 <div className="w-16 h-16 rounded-full flex items-center justify-center bg-primary/10 mb-6">
                   <Icon
                     icon="ph:facebook-logo-bold"

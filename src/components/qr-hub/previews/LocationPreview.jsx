@@ -200,7 +200,7 @@ export default function LocationPreview({ data, qrValue }) {
         ) : (
           /* 4. QR Code Tab: Symmetry Guardrail Applied */
           <div className="flex flex-col items-center justify-center h-full p-6 text-center">
-            <div className="w-full bg-surface border border-border-strong rounded-[32px] p-8 shadow-xl flex flex-col items-center">
+            <div className="w-full bg-surface border border-border-strong rounded-4xl p-8 shadow-xl flex flex-col items-center">
               {/* Header Anchor */}
               <div
                 className="w-16 h-16 rounded-full flex items-center justify-center mb-6 bg-page border border-border-line"

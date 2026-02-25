@@ -191,7 +191,7 @@ export default function QRMenu() {
                     <h3 className="text-sm font-bold text-white leading-tight">
                       {qr.title}
                     </h3>
-                    <p className="text-text-muted text-xs mt-1 leading-snug wrap-break-word whitespace-normal">
+                    <p className="text-text-muted text-xs mt-1 leading-snug wrap-break-word ">
                       {qr.description}
                     </p>
                   </div>

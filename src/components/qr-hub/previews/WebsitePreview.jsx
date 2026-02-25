@@ -40,7 +40,7 @@ export default function WebsitePreview({ data, qrValue }) {
             {/* 2. Brand Identity Header */}
             <div className="flex flex-col items-center pt-8 pb-10">
               <div className="relative group">
-                <div className="w-24 h-24 rounded-[32px] flex items-center justify-center shadow-2xl transition-transform group-hover:scale-105 bg-surface border border-border-line overflow-hidden relative">
+                <div className="w-24 h-24 rounded-4xl flex items-center justify-center shadow-2xl transition-transform group-hover:scale-105 bg-surface border border-border-line overflow-hidden relative">
                   <div
                     className="absolute inset-0 opacity-20"
                     style={{
@@ -138,7 +138,7 @@ export default function WebsitePreview({ data, qrValue }) {
         ) : (
           /* 4. QR Code Tab: Symmetrical Alignment Fix */
           <div className="flex flex-col items-center justify-center h-full p-6 text-center">
-            <div className="w-full bg-surface border border-border-strong rounded-[32px] p-8 shadow-xl flex flex-col items-center">
+            <div className="w-full bg-surface border border-border-strong rounded-4xl p-8 shadow-xl flex flex-col items-center">
               <div className="w-16 h-16 rounded-full flex items-center justify-center mb-6 bg-page border border-border-line shadow-sm overflow-hidden">
                 {logo ? (
                   <img

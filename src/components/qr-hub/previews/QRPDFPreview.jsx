@@ -57,7 +57,7 @@ export default function QRPDFPreview({ data, qrValue }) {
 
             {/* 3. Content Body: Rigid Gutter System */}
             <div className="flex-1 flex flex-col p-6 -mt-8 relative z-20">
-              <div className="bg-surface border border-border-strong rounded-[32px] p-6 shadow-xl flex-1 flex flex-col">
+              <div className="bg-surface border border-border-strong rounded-4xl p-6 shadow-xl flex-1 flex flex-col">
                 
                 <div className="text-center mb-6">
                   <h1 className="text-xl font-black text-text leading-tight mb-2">
@@ -121,7 +121,7 @@ export default function QRPDFPreview({ data, qrValue }) {
         ) : (
           /* 4. QR Tab: Perfect Vertical Centering */
           <div className="flex flex-col items-center justify-center h-full p-6 text-center">
-            <div className="w-full bg-surface border border-border-strong rounded-[32px] p-8 shadow-xl flex flex-col items-center">
+            <div className="w-full bg-surface border border-border-strong rounded-4xl p-8 shadow-xl flex flex-col items-center">
               <div 
                 className="w-16 h-16 rounded-full flex items-center justify-center mb-6 bg-page border border-border-line"
                 style={{ color: palette.primary }}

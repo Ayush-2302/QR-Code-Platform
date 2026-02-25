@@ -195,7 +195,7 @@ const QRCodeGenerator = () => {
                   }
                 >
                   <span className="font-semibold text-slate-100">Simple</span>
-                  <span className="mt-1 text-[11px] text-text-muted whitespace-normal wrap-break-word">
+                  <span className="mt-1 text-[11px] text-text-muted  wrap-break-word">
                     Clean QR with high error correction.
                   </span>
                 </Button>
@@ -211,7 +211,7 @@ const QRCodeGenerator = () => {
                   }
                 >
                   <span className="font-semibold text-slate-100">Logo QR</span>
-                  <span className="mt-1 text-[11px] text-text-muted whitespace-normal wrap-break-word">
+                  <span className="mt-1 text-[11px] text-text-muted  wrap-break-word">
                     Place your logo in the center.
                   </span>
                 </Button>
@@ -227,7 +227,7 @@ const QRCodeGenerator = () => {
                   }
                 >
                   <span className="font-semibold text-text">Full image</span>
-                  <span className="mt-1 text-[11px] text-text-muted whitespace-normal wrap-break-word">
+                  <span className="mt-1 text-[11px] text-text-muted  wrap-break-word">
                     Blend QR with a background image.
                   </span>
                 </Button>
@@ -365,7 +365,7 @@ const QRCodeGenerator = () => {
                 Download PNG
               </Button>
 
-              <p className="mt-4 text-[11px] text-slate-400 text-center whitespace-normal leading-relaxed">
+              <p className="mt-4 text-[11px] text-slate-400 text-center  leading-relaxed">
                 Transparent PNG export for websites, print, and social media.
               </p>
             </div>

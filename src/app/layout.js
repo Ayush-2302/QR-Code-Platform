@@ -14,7 +14,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning={true} data-lt-installed={true}>
       <body
-        className={`${inter.className} bg-page min-h-screen whitespace-nowrap overflow-x-hidden`}
+        className={`${inter.className} bg-page min-h-screen  overflow-x-hidden`}
       >
         <Toaster
           position="top-right"
